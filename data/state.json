@@ -1,0 +1,27 @@
+{
+  "id": "26cq3c",
+  "title": "Andre hendelser: Oslo, Grünerløkka",
+  "district": "Oslo Politidistrikt",
+  "isActive": true,
+  "updatedOn": "2026-08-21T09:20:00.1472615+00:00",
+  "lastMessageOn": "2026-08-21T09:20:00.1472615+00:00",
+  "messageCount": 2,
+  "messages": [
+    {
+      "id": "26cq3c-0",
+      "text": "Politiet er på Elvebakken skole etter at en alarm er utløst. Vi jobber med å avklare hva som er årsaken.",
+      "createdOn": "2026-08-21T09:09:41.2145757+00:00",
+      "updatedOn": "2026-08-21T09:09:41.2547477+00:00",
+      "type": "Published"
+    },
+    {
+      "id": "26cq3c-2",
+      "text": "Elevene har trukket ut av skolen. Det er ikke noe som tyder på at alarmen har blitt utløst på grunn av en reell hendelse. Politiet sjekker grundig og har dialog med skolen.",
+      "createdOn": "2026-08-21T09:20:00.1472615+00:00",
+      "updatedOn": "2026-08-21T09:20:00.1472615+00:00",
+      "type": "Published"
+    }
+  ],
+  "lastCheckedAt": "2026-08-21T09:24:43.273Z",
+  "lastNotifiedAt": "2026-08-21T09:24:43.273Z"
+}

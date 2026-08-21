@@ -1,36 +1,40 @@
-# Viewmodel Lab
+# Politiloggen Monitor
 
-A polished, interactive Counter-Strike 2 viewmodel generator. Compare knife,
-rifle, and pistol previews, tune every supported viewmodel axis, save a local
-preset, and copy one console-ready command string.
+This project replaces the old site with a monitor for this Politiloggen incident:
 
-## Commands covered
+https://www.politiet.no/politiloggen/hendelse/26cq3c/oslo-politidistrikt-andre-hendelser-oslo-grunerlokka
 
-- `viewmodel_presetpos`
-- `viewmodel_fov` (54–68)
-- `viewmodel_offset_x` (-2.5–2.5)
-- `viewmodel_offset_y` (-2–2)
-- `viewmodel_offset_z` (-2–2)
+When Politiet publishes a new message or changes the incident status, the monitor sends a Discord webhook notification.
 
-The one-line output uses semicolons because the CS2 console does not execute a
-comma-separated list of commands. Legacy CS:GO bob and recoil commands are
-intentionally excluded because current CS2 builds no longer support them.
+## What runs automatically
 
-## Development
+- GitHub Actions checks the page every 3 minutes
+- New messages or status changes trigger a Discord alert
+- The latest known state is stored in `data/state.json`
+
+## Setup
+
+1. Add a repository secret named `DISCORD_WEBHOOK_URL` with your Discord webhook URL.
+   - GitHub → Settings → Secrets and variables → Actions → New repository secret
+2. Enable GitHub Actions on the repository if it is disabled.
+3. Merge this branch to `main` so the scheduled workflow starts running.
+
+The monitor will not send Discord alerts until `DISCORD_WEBHOOK_URL` is configured.
+
+## Local commands
 
 ```bash
 npm install
 npm run dev
+npm run monitor
 ```
 
-Run `npm run build` to type-check and create a production build.
+To test Discord delivery locally:
 
-The browser's positional response is an approximation. Always verify the final
-position in-game before saving it to an autoexec.
+```bash
+DISCORD_WEBHOOK_URL="your-webhook-url" npm run monitor
+```
 
-## Preview imagery
+## Dashboard
 
-The preview gallery uses real Counter-Strike 2 captures sourced from Valve's
-official Steam store media and CS2 screenshots published through Steam
-Community. They are not AI-generated stand-ins. Counter-Strike and all related
-game assets are trademarks or copyrighted works of Valve Corporation.
+The frontend shows the current incident status, latest messages, and the last monitor check time.
