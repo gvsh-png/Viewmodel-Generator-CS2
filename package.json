@@ -1,32 +1,28 @@
 {
-  "name": "viewmodel-lab",
+  "name": "politiloggen-monitor",
   "version": "1.0.0",
-  "description": "A polished CS2 viewmodel command generator",
+  "description": "Monitor a Politiloggen incident and send Discord alerts on updates",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "mkdir -p public/data && cp data/state.json public/data/state.json && tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "monitor": "node monitor/check.mjs",
+    "monitor:notify": "node monitor/check.mjs --notify-initial"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gvsh-png/Viewmodel-Generator-CS2.git"
   },
   "keywords": [
-    "counter-strike",
-    "cs2",
-    "viewmodel"
+    "politiloggen",
+    "discord",
+    "monitor"
   ],
-  "author": "",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/gvsh-png/Viewmodel-Generator-CS2/issues"
-  },
-  "homepage": "https://github.com/gvsh-png/Viewmodel-Generator-CS2#readme",
   "dependencies": {
-    "lucide-react": "^1.25.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"
   },
